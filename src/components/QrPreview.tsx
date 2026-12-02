@@ -62,8 +62,6 @@ export function QrPreview({ url, style, warnings }: Props) {
 
         <motion.div
           className={`relative overflow-hidden rounded-2xl ${style.transparentBg ? 'checker' : ''}`}
-          animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
         >
           <motion.div animate={controls}>
             <div

@@ -26,7 +26,7 @@ export default function App() {
   const { toasts, push } = useToast()
   const [input, setInput] = useState('')
   // Persist look-and-feel (but never the logo – data URLs are too large for localStorage).
-  const [saved, setSaved] = useLocalStorage<QrStyle>('qr-style', defaultStyle)
+  const [saved, setSaved] = useLocalStorage<QrStyle>('qr-style-v2', defaultStyle)
   const [logo, setLogo] = useState<string | null>(null)
   const style = useMemo<QrStyle>(() => ({ ...saved, logo }), [saved, logo])
 

@@ -21,9 +21,11 @@ export interface QrStyle {
   hideLogoBg: boolean
 }
 
+// NOTE: rounded/circular corner frames fail strict scanners (verified with OpenCV),
+// so every default and preset uses square frames. Round dots and round centers are fine.
 export const defaultStyle: QrStyle = {
   dotType: 'rounded',
-  cornerSquareType: 'extra-rounded',
+  cornerSquareType: 'square',
   cornerDotType: 'dot',
   fgColor: '#1e1b4b',
   fgColor2: '#6366f1',
@@ -52,17 +54,17 @@ export const presets: Preset[] = [
   {
     id: 'indigo',
     name: 'Indigo',
-    style: { fgColor: '#1e1b4b', fgColor2: '#6366f1', useGradient: false, cornerColor: null, bgColor: '#ffffff', transparentBg: false, dotType: 'rounded', cornerSquareType: 'extra-rounded', cornerDotType: 'dot' },
+    style: { fgColor: '#1e1b4b', fgColor2: '#6366f1', useGradient: false, cornerColor: null, bgColor: '#ffffff', transparentBg: false, dotType: 'rounded', cornerSquareType: 'square', cornerDotType: 'dot' },
   },
   {
     id: 'ocean',
     name: 'Ocean',
-    style: { fgColor: '#0c4a6e', fgColor2: '#0891b2', useGradient: true, gradientAngle: 45, cornerColor: '#0c4a6e', bgColor: '#f0f9ff', transparentBg: false, dotType: 'dots', cornerSquareType: 'extra-rounded', cornerDotType: 'dot' },
+    style: { fgColor: '#0c4a6e', fgColor2: '#0891b2', useGradient: true, gradientAngle: 45, cornerColor: '#0c4a6e', bgColor: '#f0f9ff', transparentBg: false, dotType: 'dots', cornerSquareType: 'square', cornerDotType: 'dot' },
   },
   {
     id: 'sunset',
     name: 'Sunset',
-    style: { fgColor: '#be123c', fgColor2: '#ea580c', useGradient: true, gradientAngle: 135, cornerColor: '#9f1239', bgColor: '#fff7ed', transparentBg: false, dotType: 'classy-rounded', cornerSquareType: 'extra-rounded', cornerDotType: 'dot' },
+    style: { fgColor: '#be123c', fgColor2: '#ea580c', useGradient: true, gradientAngle: 135, cornerColor: '#9f1239', bgColor: '#fff7ed', transparentBg: false, dotType: 'classy-rounded', cornerSquareType: 'square', cornerDotType: 'dot' },
   },
   {
     id: 'forest',
@@ -72,7 +74,7 @@ export const presets: Preset[] = [
   {
     id: 'grape',
     name: 'Grape',
-    style: { fgColor: '#6d28d9', fgColor2: '#db2777', useGradient: true, gradientAngle: 45, cornerColor: '#4c1d95', bgColor: '#faf5ff', transparentBg: false, dotType: 'extra-rounded', cornerSquareType: 'extra-rounded', cornerDotType: 'dot' },
+    style: { fgColor: '#6d28d9', fgColor2: '#db2777', useGradient: true, gradientAngle: 45, cornerColor: '#4c1d95', bgColor: '#faf5ff', transparentBg: false, dotType: 'extra-rounded', cornerSquareType: 'square', cornerDotType: 'dot' },
   },
 ]
 
@@ -147,6 +149,9 @@ export function scanWarnings(s: QrStyle, urlLength: number): Warning[] {
     } else if (colors.some((c) => luminance(c) > luminance(s.bgColor))) {
       out.push({ id: 'inverted', text: 'Light code on a dark background is not read by some scanners. Dark on light is safest.' })
     }
+  }
+  if (s.cornerSquareType !== 'square') {
+    out.push({ id: 'eyes', text: 'Rounded corner frames look great but some phone cameras cannot read them. Choose the square frame for the most reliable scan.' })
   }
   if (s.logo && s.logoSize > 0.3) {
     out.push({ id: 'logo', text: 'A large logo hides more of the code. Keep it under 30% for reliable scanning.' })
