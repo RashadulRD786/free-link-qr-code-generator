@@ -1,0 +1,37 @@
+import { motion } from 'framer-motion'
+import { APP_NAME } from '../config'
+
+export function Header({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle: () => void }) {
+  return (
+    <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+      <a href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight">
+        <motion.img
+          src="/favicon.svg"
+          alt=""
+          width={34}
+          height={34}
+          whileHover={{ rotate: 12, scale: 1.08 }}
+          transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+        />
+        <span className="text-lg">{APP_NAME}</span>
+      </a>
+      <button
+        type="button"
+        onClick={onToggle}
+        className="btn btn-ghost !p-2.5"
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      >
+        <motion.span
+          key={theme}
+          initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+          animate={{ rotate: 0, opacity: 1, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+          className="block text-lg leading-none"
+        >
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </motion.span>
+      </button>
+    </header>
+  )
+}
