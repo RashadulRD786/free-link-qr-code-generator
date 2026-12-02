@@ -4,9 +4,9 @@ import { APP_NAME } from '../config'
 export function Header({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle: () => void }) {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-      <a href="/" className="flex items-center gap-2.5 font-extrabold tracking-tight">
+      <a href={import.meta.env.BASE_URL} className="flex items-center gap-2.5 font-extrabold tracking-tight">
         <motion.img
-          src="/favicon.svg"
+          src={`${import.meta.env.BASE_URL}favicon.svg`}
           alt=""
           width={34}
           height={34}

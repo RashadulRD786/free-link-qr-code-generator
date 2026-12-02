@@ -72,6 +72,8 @@ function seo(): Plugin {
 }
 
 export default defineConfig({
+  // Set VITE_BASE=/repo-name/ when hosting under a sub-path (e.g. GitHub Pages project sites).
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), tailwindcss(), seo()],
   test: { environment: 'node' },
 })
