@@ -15,6 +15,12 @@ export function Header({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle:
         />
         <span className="text-lg">{APP_NAME}</span>
       </a>
+      <div className="flex items-center gap-1 sm:gap-3">
+      <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-semibold text-[var(--muted)] sm:flex">
+        <a href="#how-it-works" className="transition-colors hover:text-[var(--a1)]">How it works</a>
+        <a href="#features" className="transition-colors hover:text-[var(--a1)]">Features</a>
+        <a href="#faq" className="transition-colors hover:text-[var(--a1)]">FAQ</a>
+      </nav>
       <button
         type="button"
         onClick={onToggle}
@@ -32,6 +38,7 @@ export function Header({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle:
           {theme === 'dark' ? '☀️' : '🌙'}
         </motion.span>
       </button>
+      </div>
     </header>
   )
 }

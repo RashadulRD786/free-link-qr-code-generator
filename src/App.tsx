@@ -4,6 +4,7 @@ import { Background } from './components/Background'
 import { ControlPanel } from './components/ControlPanel'
 import { DownloadBar } from './components/DownloadBar'
 import { Header } from './components/Header'
+import { Landing } from './components/Landing'
 import { QrPreview } from './components/QrPreview'
 import { Toasts } from './components/Toasts'
 import { UrlInput } from './components/UrlInput'
@@ -86,8 +87,15 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="mx-auto max-w-6xl px-5 pb-10 text-center text-sm text-[var(--muted)] sm:px-8">
-        Made with care · QR codes are generated on your device and encode your link directly, so they work forever.
+      <Landing />
+
+      <footer className="mx-auto max-w-6xl border-t border-[var(--border)] px-5 py-8 text-center text-sm text-[var(--muted)] sm:px-8">
+        <nav aria-label="Footer" className="mb-3 flex justify-center gap-5 font-semibold">
+          <a href="#how-it-works" className="hover:text-[var(--a1)]">How it works</a>
+          <a href="#features" className="hover:text-[var(--a1)]">Features</a>
+          <a href="#faq" className="hover:text-[var(--a1)]">FAQ</a>
+        </nav>
+        QR codes are generated on your device and your link is stored in the code itself.
       </footer>
 
       <Toasts toasts={toasts} />
