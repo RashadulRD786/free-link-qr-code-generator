@@ -48,7 +48,7 @@ export function ShapeTab({ style: s, patch }: Props) {
   return (
     <div className="space-y-6">
       <Row label="Dot style">
-        <div role="radiogroup" aria-label="Dot style" className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+        <div role="group" aria-label="Dot style" className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
           {dots.map((d) => (
             <Choice key={d.id} group="dot" label={d.label} selected={s.dotType === d.id} onClick={() => patch({ dotType: d.id })}>
               <DotGlyph r={d.radius} />
@@ -58,7 +58,7 @@ export function ShapeTab({ style: s, patch }: Props) {
       </Row>
 
       <Row label="Corner frame">
-        <div role="radiogroup" aria-label="Corner frame" className="grid grid-cols-3 gap-2.5">
+        <div role="group" aria-label="Corner frame" className="grid grid-cols-3 gap-2.5">
           {eyes.map((d) => (
             <Choice key={d.id} group="frame" label={d.label} selected={s.cornerSquareType === d.id} onClick={() => patch({ cornerSquareType: d.id })}>
               <EyeGlyph r={d.radius} />
@@ -68,7 +68,7 @@ export function ShapeTab({ style: s, patch }: Props) {
       </Row>
 
       <Row label="Corner center">
-        <div role="radiogroup" aria-label="Corner center" className="grid grid-cols-3 gap-2.5">
+        <div role="group" aria-label="Corner center" className="grid grid-cols-3 gap-2.5">
           {pupils.map((d) => (
             <Choice key={d.id} group="center" label={d.label} selected={s.cornerDotType === d.id} onClick={() => patch({ cornerDotType: d.id })}>
               <PupilGlyph r={d.radius} />

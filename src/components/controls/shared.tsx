@@ -67,8 +67,7 @@ export function Choice({
   return (
     <motion.button
       type="button"
-      role="radio"
-      aria-checked={selected}
+      aria-pressed={selected}
       onClick={onClick}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.95 }}
@@ -85,7 +84,7 @@ export function Choice({
         />
       )}
       <span className="relative text-[var(--text)]">{children}</span>
-      <span className={`relative text-[11px] font-bold ${selected ? 'text-[var(--a1)]' : 'text-[var(--muted)]'}`}>{label}</span>
+      <span className={`relative text-[11px] font-bold ${selected ? 'text-[var(--accent-text)]' : 'text-[var(--muted)]'}`}>{label}</span>
     </motion.button>
   )
 }

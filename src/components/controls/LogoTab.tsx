@@ -41,7 +41,7 @@ export function LogoTab({ style: s, patch, notify }: Props) {
               <img src={s.logo} alt="Your logo" className="h-20 w-20 rounded-2xl bg-white object-contain p-2 shadow-lg" />
               <div className="flex gap-2">
                 <button type="button" className="btn btn-ghost !px-3 !py-2 text-sm" onClick={() => inputRef.current?.click()}>Replace</button>
-                <button type="button" className="btn btn-ghost !px-3 !py-2 text-sm text-rose-500" onClick={() => patch({ logo: null })}>Remove</button>
+                <button type="button" className="btn btn-ghost !px-3 !py-2 text-sm text-[var(--danger-text)]" onClick={() => patch({ logo: null })}>Remove</button>
               </div>
             </motion.div>
           ) : (
@@ -59,6 +59,7 @@ export function LogoTab({ style: s, patch, notify }: Props) {
           type="file"
           accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
           className="sr-only"
+          tabIndex={-1}
           aria-label="Upload logo"
           onChange={(e) => { handle(e.target.files?.[0]); e.target.value = '' }}
         />

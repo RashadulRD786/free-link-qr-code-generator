@@ -36,7 +36,7 @@ export function UrlInput({ value, onChange, result, onError }: Props) {
         key={invalid ? 'bad' : 'ok'}
       >
         <div className="flex items-center gap-2 rounded-[18px] bg-[var(--surface-solid)] p-2 pl-4">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--a1)]" aria-hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-[var(--accent-text)]" aria-hidden>
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
@@ -90,12 +90,12 @@ export function UrlInput({ value, onChange, result, onError }: Props) {
       <div id="url-msg" className="mt-2 min-h-5 px-2 text-sm" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           {invalid ? (
-            <motion.p key="err" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-rose-500">
+            <motion.p key="err" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="font-medium text-[var(--danger-text)]">
               {message}
             </motion.p>
           ) : result.ok ? (
             <motion.p key="ok" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="truncate text-[var(--muted)]">
-              <span className="font-semibold text-emerald-500">✓ Ready</span> – scans open <span className="font-semibold text-[var(--text)]">{result.url}</span>
+              <span className="font-semibold text-[var(--ok-text)]">✓ Ready</span> – scans open <span className="font-semibold text-[var(--text)]">{result.url}</span>
             </motion.p>
           ) : (
             <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[var(--muted)]">

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import type { QrStyle } from '../lib/qrOptions'
 import { ColorsTab } from './controls/ColorsTab'
 import { LogoTab } from './controls/LogoTab'
@@ -21,14 +21,30 @@ type TabId = (typeof tabs)[number]['id']
 
 export function ControlPanel({ style, patch, reset, notify }: Props) {
   const [tab, setTab] = useState<TabId>('colors')
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+
+  function onTabKey(e: KeyboardEvent, i: number) {
+    let next = -1
+    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length
+    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = tabs.length - 1
+    if (next < 0) return
+    e.preventDefault()
+    setTab(tabs[next].id)
+    tabRefs.current[tabs[next].id]?.focus()
+  }
 
   return (
     <section className="glass p-5 sm:p-7" aria-label="Customize your QR code">
       <div className="mb-6 flex items-center justify-between gap-2">
         <div role="tablist" aria-label="Customization sections" className="flex min-w-0 gap-0.5 rounded-2xl bg-[var(--field)] p-1 sm:gap-1 sm:p-1.5">
-          {tabs.map((t) => (
+          {tabs.map((t, i) => (
             <button
               key={t.id}
+              ref={(el) => { tabRefs.current[t.id] = el }}
+              tabIndex={tab === t.id ? 0 : -1}
+              onKeyDown={(e) => onTabKey(e, i)}
               type="button"
               role="tab"
               id={`tab-${t.id}`}
@@ -40,13 +56,13 @@ export function ControlPanel({ style, patch, reset, notify }: Props) {
               {tab === t.id && (
                 <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-xl bg-[var(--surface-solid)] shadow-md" transition={{ type: 'spring', stiffness: 450, damping: 34 }} />
               )}
-              <span className={`relative flex items-center gap-1.5 ${tab === t.id ? 'text-[var(--a1)]' : 'text-[var(--muted)]'}`}>
+              <span className={`relative flex items-center gap-1.5 ${tab === t.id ? 'text-[var(--accent-text)]' : 'text-[var(--muted)]'}`}>
                 <span aria-hidden>{t.icon}</span>{t.label}
               </span>
             </button>
           ))}
         </div>
-        <button type="button" onClick={reset} className="shrink-0 text-sm font-semibold text-[var(--muted)] underline-offset-4 hover:text-[var(--a1)] hover:underline">
+        <button type="button" onClick={reset} className="shrink-0 text-sm font-semibold text-[var(--muted)] underline-offset-4 hover:text-[var(--accent-text)] hover:underline">
           Reset
         </button>
       </div>

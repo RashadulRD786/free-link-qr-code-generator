@@ -17,9 +17,9 @@ export function Header({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle:
       </a>
       <div className="flex items-center gap-1 sm:gap-3">
       <nav aria-label="Main" className="hidden items-center gap-6 text-sm font-semibold text-[var(--muted)] sm:flex">
-        <a href="#how-it-works" className="transition-colors hover:text-[var(--a1)]">How it works</a>
-        <a href="#features" className="transition-colors hover:text-[var(--a1)]">Features</a>
-        <a href="#faq" className="transition-colors hover:text-[var(--a1)]">FAQ</a>
+        <a href="#how-it-works" className="transition-colors hover:text-[var(--accent-text)]">How it works</a>
+        <a href="#features" className="transition-colors hover:text-[var(--accent-text)]">Features</a>
+        <a href="#faq" className="transition-colors hover:text-[var(--accent-text)]">FAQ</a>
       </nav>
       <button
         type="button"

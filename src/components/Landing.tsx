@@ -12,7 +12,7 @@ const reveal = {
 function SectionHead({ eyebrow, title, id }: { eyebrow: string; title: string; id?: string }) {
   return (
     <motion.div {...reveal} className="mx-auto mb-10 max-w-2xl text-center">
-      <div className="label mb-3 text-[var(--a1)]">{eyebrow}</div>
+      <div className="label mb-3 text-[var(--accent-text)]">{eyebrow}</div>
       <h2 id={id} className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
     </motion.div>
   )

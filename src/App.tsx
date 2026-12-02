@@ -53,10 +53,17 @@ export default function App() {
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only rounded-xl bg-[var(--surface-solid)] font-bold text-[var(--text)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:px-5 focus:py-3 focus:shadow-xl"
+      >
+        Skip to the QR code maker
+      </a>
       <Background />
       <Header theme={theme} onToggle={toggle} />
 
-      <main className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8">
+      <main id="main" tabIndex={-1} className="outline-none">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8">
         <motion.div {...rise(0)} className="mx-auto mb-10 mt-4 max-w-3xl text-center sm:mt-8">
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-bold text-[var(--muted)] backdrop-blur">
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" /> 100% free · No signup · Never expires
@@ -85,15 +92,16 @@ export default function App() {
             <ControlPanel style={style} patch={patch} reset={reset} notify={push} />
           </motion.div>
         </div>
-      </main>
+      </div>
 
       <Landing />
+      </main>
 
       <footer className="mx-auto max-w-6xl border-t border-[var(--border)] px-5 py-8 text-center text-sm text-[var(--muted)] sm:px-8">
         <nav aria-label="Footer" className="mb-3 flex justify-center gap-5 font-semibold">
-          <a href="#how-it-works" className="hover:text-[var(--a1)]">How it works</a>
-          <a href="#features" className="hover:text-[var(--a1)]">Features</a>
-          <a href="#faq" className="hover:text-[var(--a1)]">FAQ</a>
+          <a href="#how-it-works" className="hover:text-[var(--accent-text)]">How it works</a>
+          <a href="#features" className="hover:text-[var(--accent-text)]">Features</a>
+          <a href="#faq" className="hover:text-[var(--accent-text)]">FAQ</a>
         </nav>
         QR codes are generated on your device and your link is stored in the code itself.
       </footer>

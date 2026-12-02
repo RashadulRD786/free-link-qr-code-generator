@@ -112,22 +112,21 @@ export function DownloadBar({ url, style, notify }: Props) {
         </button>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <span className="label">PNG size</span>
-        <div className="flex gap-1.5 rounded-xl bg-[var(--field)] p-1" role="radiogroup" aria-label="PNG size">
+        <div className="flex gap-1.5 rounded-xl bg-[var(--field)] p-1" role="group" aria-label="PNG size">
           {SIZES.map((s) => (
             <button
               key={s}
               type="button"
-              role="radio"
-              aria-checked={size === s}
+              aria-pressed={size === s}
               onClick={() => setSize(s)}
               className="relative rounded-lg px-3 py-1.5 text-xs font-bold"
             >
               {size === s && (
                 <motion.span layoutId="size-pill" className="absolute inset-0 rounded-lg bg-[var(--surface-solid)] shadow" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />
               )}
-              <span className={`relative ${size === s ? 'text-[var(--a1)]' : 'text-[var(--muted)]'}`}>{s}px</span>
+              <span className={`relative ${size === s ? 'text-[var(--accent-text)]' : 'text-[var(--muted)]'}`}>{s}px</span>
             </button>
           ))}
         </div>

@@ -49,6 +49,10 @@ export function QrPreview({ url, style, warnings }: Props) {
 
   return (
     <div className="glass p-5 sm:p-7">
+      <h2 className="sr-only">QR code preview</h2>
+      <p className="sr-only" role="status" aria-live="polite">
+        {active ? `QR code ready. It opens ${url}` : ''}
+      </p>
       <div className="mb-4 flex items-center justify-between">
         <span className="label">Live preview</span>
         <span className="flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)]">
